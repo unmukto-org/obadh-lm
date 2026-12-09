@@ -1,7 +1,7 @@
 # obadh-lm: a small word-level language model for Bangla typing
 
 obadh-lm is a 20.9M-parameter decoder-only transformer over whole Bangla words. It does two jobs in
-the [Obadh](https://github.com/nsssayom/obadh_engine) keyboard: it scores how well a typed word fits
+the [Obadh](https://github.com/unmukto-org/obadh_engine) keyboard: it scores how well a typed word fits
 the sentence so far (autocorrect), and it predicts the next word (suggestions). The device file is
 31.1 MB, and on an iPad Pro (M4) adding a word to the context takes about 1 ms. With no letters of the next word typed,
 it places the correct word first 14 to 17% of the time across four test sets. The previous n-gram
@@ -9,7 +9,7 @@ model managed 6 to 11%. After two typed letters, the correct word is among the f
 of the time.
 
 This repository holds the code to prepare data, train, evaluate and export the model. The weights
-are released on Hugging Face (link to follow with the release).
+are released on Hugging Face at [unmukto-org/obadh-lm](https://huggingface.co/unmukto-org/obadh-lm).
 
 > Status: draft for review. Section 5.5 (autocorrect) is pending an evaluation that is still running.
 
@@ -269,7 +269,7 @@ in int8, 8.6% of contexts had a top-50 log-probability off by more than 1; in fl
 
 *3,000 rows of the everyday sentences test.*
 
-The Rust runtime ([obadh_engine](https://github.com/nsssayom/obadh_engine), `neural` module) keeps a
+The Rust runtime ([obadh_engine](https://github.com/unmukto-org/obadh_engine), `neural` module) keeps a
 key/value cache, so adding a word costs one transformer step. It scores candidate words without a
 full softmax: the normalizer of each tail band is computed once per context, and each candidate
 then costs one row of its band.
