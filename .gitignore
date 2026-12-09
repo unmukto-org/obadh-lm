@@ -1,0 +1,8 @@
+__pycache__/
+*.pt
+*.pt.state
+*.obnlm
+*.safetensors
+*.u32
+*.u16
+/work/
