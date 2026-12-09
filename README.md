@@ -9,7 +9,7 @@ model managed 6 to 11%. After two typed letters, the correct word is among the f
 of the time.
 
 This repository holds the code to prepare data, train, evaluate and export the model. The weights
-are released on Hugging Face at [unmukto-org/obadh-lm](https://huggingface.co/unmukto-org/obadh-lm).
+are released on Hugging Face at [unmukto/obadh-lm](https://huggingface.co/unmukto/obadh-lm).
 
 > Status: draft for review. Section 5.5 (autocorrect) is pending an evaluation that is still running.
 
