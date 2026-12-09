@@ -247,7 +247,9 @@ def tiny(out_dir):
     tmp = tempfile.mkdtemp()
     vocab = os.path.join(tmp, "vocab.tsv")
     with open(vocab, "w", encoding="utf-8") as f:
-        f.write("<s>\t0\n<unk>\t0\n" + "".join(f"w{i}\t1\n" for i in range(298)))
+        # Bangla words (শব্দ + the index in Bangla digits), so they survive the engine's word rule.
+        bn = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+        f.write("<s>\t0\n<unk>\t0\n" + "".join(f"শব্দ{str(i).translate(bn)}\t1\n" for i in range(298)))
     torch.save({"cfg": m.cfg, "state": m.state_dict(), "vocab": vocab}, os.path.join(tmp, "tiny.pt"))
     os.makedirs(out_dir, exist_ok=True)
     export(os.path.join(tmp, "tiny.pt"), os.path.join(out_dir, "tiny.obnlm"))
