@@ -1,0 +1,100 @@
+{
+ "metric": "next-word accuracy with no letters typed, top-1 / top-3 %",
+ "tests": {
+  "dakshina": {
+   "rows": 54536,
+   "obadh_lm": [
+    16.68,
+    27.17
+   ],
+   "ngram": [
+    10.93,
+    18.52
+   ]
+  },
+  "banglatlit": {
+   "rows": 23042,
+   "obadh_lm": [
+    14.18,
+    24.34
+   ],
+   "ngram": [
+    9.05,
+    16.24
+   ],
+   "decontaminated": {
+    "rows_removed_sentences": 265,
+    "of_sentences": 2493,
+    "obadh_lm_top1": 14.01,
+    "ngram_top1": 8.79
+   }
+  },
+  "book-dialogue": {
+   "rows": 18631,
+   "obadh_lm": [
+    15.43,
+    25.48
+   ],
+   "ngram": [
+    5.87,
+    10.0
+   ]
+  },
+  "book-prose": {
+   "rows": 23302,
+   "obadh_lm": [
+    15.02,
+    25.55
+   ],
+   "ngram": [
+    6.1,
+    11.02
+   ]
+  }
+ },
+ "rank_fusion_best": {
+  "dakshina": [
+   15.29,
+   25.47
+  ],
+  "banglatlit": [
+   13.01,
+   22.81
+  ],
+  "book-dialogue": [
+   12.06,
+   21.52
+  ],
+  "book-prose": [
+   12.13,
+   21.99
+  ]
+ },
+ "gold_in_top16": {
+  "dakshina": {
+   "obadh_lm": 42.8,
+   "ngram": 32.2,
+   "union": 46.1
+  },
+  "banglatlit": {
+   "obadh_lm": 42.4,
+   "ngram": 30.0,
+   "union": 46.3
+  },
+  "book-dialogue": {
+   "obadh_lm": 42.9,
+   "ngram": 21.2,
+   "union": 44.6
+  },
+  "book-prose": {
+   "obadh_lm": 42.1,
+   "ngram": 22.1,
+   "union": 44.1
+  }
+ },
+ "heldout_book_perplexity": {
+  "windows_tokens": 1280000,
+  "loss": 5.3873,
+  "perplexity": 218.6
+ }
+}

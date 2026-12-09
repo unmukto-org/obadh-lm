@@ -1,0 +1,22 @@
+{
+ "note": "Rust runtime (obadh_engine 1.0 neural module), per word, single thread",
+ "ipad_pro_m4": {
+  "open_ms": 44.5,
+  "add_word_ms": 0.94,
+  "score_5_candidates_ms": 0.87,
+  "top3_next_ms": 1.45,
+  "footprint_mb": {
+   "before_open": 14.08,
+   "after_open": 19.61,
+   "after_12_words": 27.16
+  },
+  "model": "20% checkpoint, same architecture and file size class"
+ },
+ "macbook_m3_max": {
+  "open_ms": 13.0,
+  "add_word_ms": 1.08,
+  "score_5_candidates_ms": 0.25,
+  "top3_next_ms": 2.22,
+  "model": "final"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "method": "32-word prefix from running text, greedy 32 words, 4000 windows per side",
+ "train": {
+  "exact_continuation_%": 0.0,
+  "word_accuracy_%": 3.65,
+  "mean_words_before_first_miss": 0.35,
+  "run_ge_8_%": 0.0,
+  "run_ge_16_%": 0.0
+ },
+ "heldout": {
+  "exact_continuation_%": 0.0,
+  "word_accuracy_%": 3.54,
+  "mean_words_before_first_miss": 0.29,
+  "run_ge_8_%": 0.0,
+  "run_ge_16_%": 0.0
+ }
+}

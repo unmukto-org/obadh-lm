@@ -1,0 +1,48 @@
+{
+ "device_file_mb": 31.1,
+ "storage": {
+  "transformer": "int8 per-row",
+  "word_tables_bands_0_1": "int8 per-row",
+  "word_table_band_2": "f16",
+  "band_projections_and_cluster": "f32",
+  "norms": "f32"
+ },
+ "rows": 3000,
+ "test": "dakshina",
+ "top1_agreement_with_float_%": 97.67,
+ "top1_float_%": 16.33,
+ "top1_device_%": 16.37,
+ "max_abs_logprob_diff_on_float_top50": 0.297,
+ "ablation_1000_rows": [
+  {
+   "variant": "all int8 except projections",
+   "agreement": 0.927,
+   "rows_with_top50_diff_gt_1": 0.086
+  },
+  {
+   "variant": "+ band 0 table f16",
+   "agreement": 0.93,
+   "rows_with_top50_diff_gt_1": 0.087
+  },
+  {
+   "variant": "+ band 1 table f16",
+   "agreement": 0.93,
+   "rows_with_top50_diff_gt_1": 0.085
+  },
+  {
+   "variant": "+ band 2 table f16 (shipped)",
+   "agreement": 0.977,
+   "rows_with_top50_diff_gt_1": 0.0
+  },
+  {
+   "variant": "all word tables f16",
+   "agreement": 0.99,
+   "rows_with_top50_diff_gt_1": 0.0
+  },
+  {
+   "variant": "everything f16",
+   "agreement": 1.0,
+   "rows_with_top50_diff_gt_1": 0.0
+  }
+ ]
+}
