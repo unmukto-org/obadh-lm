@@ -24,6 +24,7 @@ are released on Hugging Face (link to follow with the release).
 7. [Limitations](#7-limitations)
 8. [Usage](#8-usage)
 9. [References](#9-references)
+10. [Licence](#10-licence)
 
 ## 1. Purpose
 
@@ -330,3 +331,8 @@ python -m obadh_lm check model.pt model.obnlm test.tsv
 - Shazeer, N. (2020). GLU variants improve transformer.
 - Su, J. et al. (2021). RoFormer: Enhanced transformer with rotary position embedding.
 - Zhang, B. and Sennrich, R. (2019). Root mean square layer normalization. NeurIPS.
+
+## 10. Licence
+
+The code and the model weights are released under the MIT licence ([LICENSE](LICENSE)). The licence
+covers the weights only; it grants nothing over the texts the model was trained on.
