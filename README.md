@@ -1,8 +1,8 @@
 # obadh-lm: a small word-level language model for Bangla typing
 
 obadh-lm is a 20.9M-parameter decoder-only transformer over whole Bangla words. It does two jobs in
-the [Obadh](https://github.com/unmukto-org/obadh_engine) keyboard: it scores how well a typed word fits
-the sentence so far (autocorrect), and it predicts the next word (suggestions). The device file is
+the [Obadh](https://github.com/unmukto-org/obadh_engine) keyboard: it scores how well each candidate for a
+typed word fits the sentence so far (correction ranking), and it predicts the next word (suggestions). The device file is
 31.1 MB, and on an iPad Pro (M4) adding a word to the context takes about 1 ms. With no letters of the next word typed,
 it places the correct word first 14 to 17% of the time across four test sets. The previous n-gram
 model managed 6 to 11%. After two typed letters, the correct word is among the first three 67 to 72%
@@ -10,8 +10,6 @@ of the time.
 
 This repository holds the code to prepare data, train, evaluate and export the model. The weights
 are released on Hugging Face at [unmukto/obadh-lm](https://huggingface.co/unmukto/obadh-lm).
-
-> Status: draft for review. Section 5.5 (autocorrect) is pending an evaluation that is still running.
 
 ## Contents
 
@@ -221,11 +219,42 @@ Casual chat starts higher after one word (10.2% against 5.8 and 6.6%) but levels
 five words at about 15.5%. More than half of the casual chat rows have six or more preceding words,
 so the plateau is not a lack of context; chat is harder to predict from context than the other text.
 
-### 5.5 Autocorrect
+### 5.5 Correction ranking
 
-*Pending: the evaluation with the final model is still running. This section will report the share
-of words that end correct after the engine's decision, the share of correct words wrongly changed,
-and the comparison with the previous decider, on held-out typing simulations.*
+In the Obadh engine (1.0.0) the model does not decide corrections by itself. A learned ranker orders
+the candidates for each typed word, and obadh-lm gives it the context: each candidate's
+log-probability after the words before it, its rank, its distance from the best candidate and from
+the transliteration, and whether the model knows the word. The model also proposes likely words the
+candidate generator did not produce. Whether a word is replaced automatically is each app's
+decision; in engine 1.0 that decision reads the generator's order, not this ranking.
+
+The ranking was measured once, with this release file, on the test part of the engine's
+romanization benchmark, which nothing was trained, tuned or chosen on: 21,507 words of chat
+messages (BanglaTLit) and 56,957 words of Wikipedia sentences (Dakshina), romanized by people. The
+earlier words of each sentence are what an app commits with its default settings. Bar 2 is a
+phone's suggestion bar, the transliteration and one alternative; bar 5 is a tablet's or a
+computer's. A word counts when the intended word is on the bar. Slips re-type every letter as a tap
+scattered 9 pt around its key, plus 0.4% stray taps.
+
+| test | typing | bar 2, generator's order | bar 2, ranked | bar 5, generator's order | bar 5, ranked |
+|---|---|---:|---:|---:|---:|
+| chat | as written | 88.24% | 89.27% | 94.69% | 95.22% |
+| chat | slips | 81.24% | 84.14% | 88.27% | 90.77% |
+| Wikipedia | as written | 91.43% | 92.60% | 96.35% | 96.74% |
+| Wikipedia | slips | 81.89% | 86.10% | 87.87% | 91.23% |
+
+*Every gain is above zero at 95% confidence, from a bootstrap over sentences. The intervals are in
+the engine's [model card](https://huggingface.co/unmukto/obadh_engine).*
+
+With the transliteration competing like any other candidate, the ranker's first choice is the
+intended word for 84.95% of chat words and 90.22% of Wikipedia words, against 47.81% and 42.90% for
+the generator's first choice. With every earlier word correct instead of as committed, bar 2 rises
+by about 0.2 points on both tests (89.50% and 92.78%), so a wrongly committed earlier word costs the
+ranking little.
+
+Two things were not measured: a ranker trained without obadh-lm's inputs, so the figures above are
+the gain of the ranker with the model rather than the model's share of it; and automatic replacement
+in the ranked order, which each app measures on a replay of its own typing path before it uses it.
 
 ### 5.6 Memorization
 
@@ -279,8 +308,8 @@ then costs one row of its band.
 | iPad Pro (M4), keyboard extension | 44.5 ms | 0.94 ms | 0.87 ms | 1.45 ms |
 | MacBook Pro (M3 Max) | 13.0 ms | 1.08 ms | 0.25 ms | 2.22 ms |
 
-*Single thread. The iPad numbers were measured with an earlier checkpoint of the same shape; they
-will be repeated with the release file.* Inside the keyboard extension, memory grew by 5.5 MB when the
+*Single thread. The iPad numbers were measured with a checkpoint from 20% of training, which has the
+same shape and file size as the release file and does the same work per word.* Inside the keyboard extension, memory grew by 5.5 MB when the
 model opened and by a further 7.6 MB over the first twelve words, because pages of the mapped file
 count toward the process footprint once they are read.
 
